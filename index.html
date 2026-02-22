@@ -1,1 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Game Guide</title>
 
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f0f0f">
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0f0f0f;
+    color: white;
+}
+
+header {
+    background: #111;
+    padding: 15px;
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    color: #00ffcc;
+}
+
+.search-bar {
+    text-align: center;
+    margin: 20px;
+}
+
+input {
+    padding: 10px;
+    width: 80%;
+    max-width: 400px;
+    border-radius: 5px;
+    border: none;
+}
+
+.games {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+    padding: 20px;
+}
+
+.card {
+    background: #1c1c1c;
+    padding: 15px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+    background: #222;
+}
+
+button {
+    background: #00ffcc;
+    border: none;
+    padding: 8px 15px;
+    margin-top: 10px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.comments {
+    margin-top: 10px;
+}
+
+.comment-input {
+    width: 100%;
+    padding: 5px;
+    margin-top: 5px;
+}
+</style>
+</head>
+
+<body>
+
+<header>🎮 Game Guide</header>
+
+<div class="search-bar">
+<input type="text" id="search" placeholder="Search game..." onkeyup="searchGame()">
+</div>
+
+<div class="games" id="gameList">
+
+<div class="card">
+<h3>Fortnite</h3>
+<p>Tips to survive and build fast in competitive matches.</p>
+<button onclick="toggleComments(this)">View Comments</button>
+<div class="comments" style="display:none;">
+<input class="comment-input" placeholder="Write a comment..." onkeypress="addComment(event, this)">
+<div class="comment-section"></div>
+</div>
+</div>
+
+<div class="card">
+<h3>EA Sports FC 24</h3>
+<p>Best formations and skill moves to dominate matches.</p>
+<button onclick="toggleComments(this)">View Comments</button>
+<div class="comments" style="display:none;">
+<input class="comment-input" placeholder="Write a comment..." onkeypress="addComment(event, this)">
+<div class="comment-section"></div>
+</div>
+</div>
+
+<div class="card">
+<h3>Call of Duty Warzone</h3>
+<p>Best loadouts and strategies to win gunfights.</p>
+<button onclick="toggleComments(this)">View Comments</button>
+<div class="comments" style="display:none;">
+<input class="comment-input" placeholder="Write a comment..." onkeypress="addComment(event, this)">
+<div class="comment-section"></div>
+</div>
+</div>
+
+</div>
+
+<script>
+function searchGame() {
+    let input = document.getElementById("search").value.toLowerCase();
+    let cards = document.querySelectorAll(".card");
+    cards.forEach(card => {
+        let title = card.querySelector("h3").innerText.toLowerCase();
+        card.style.display = title.includes(input) ? "block" : "none";
+    });
+}
+
+function toggleComments(button) {
+    let comments = button.nextElementSibling;
+    comments.style.display = comments.style.display === "none" ? "block" : "none";
+}
+
+function addComment(event, input) {
+    if (event.key === "Enter" && input.value.trim() !== "") {
+        let commentSection = input.nextElementSibling;
+        let newComment = document.createElement("p");
+        newComment.textContent = input.value;
+        commentSection.appendChild(newComment);
+        input.value = "";
+    }
+}
+
+if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("service-worker.js");
+}
+</script>
+
+</body>
+  </html>
